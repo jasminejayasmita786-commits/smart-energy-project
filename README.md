@@ -133,16 +133,22 @@ The full data dictionary is in [`outputs/data_dictionary.md`](outputs/data_dicti
 ## 6. Methodology: How It Was Implemented
 
 ```mermaid
-flowchart LR
-    A[Raw CSV<br/>100,000 rows] --> B[Clean & drop Home ID]
-    B --> C[Feature engineering<br/>hour · month · day_of_week]
-    C --> D[One-hot encoding<br/>Appliance Type · Season]
-    D --> E[80/20 train-test split<br/>random_state = 42]
-    E --> F[Train 4 regressors]
-    F --> G[GridSearchCV tuning<br/>Decision Tree · Random Forest]
-    G --> H[Evaluate<br/>MAE · MSE · RMSE · R²]
-    H --> I[Save models<br/>joblib]
-    I --> J[FastAPI + Web UI<br/>Streamlit app]
+flowchart TB
+    subgraph P1 ["1 · Data preparation"]
+        direction LR
+        A[Raw CSV<br/>100,000 rows] --> B[Drop Home ID]
+        B --> C[Feature engineering<br/>hour · month · day_of_week]
+        C --> D[One-hot encoding<br/>Appliance · Season]
+        D --> E[80/20 split<br/>random_state = 42]
+    end
+    subgraph P2 ["2 · Modelling and deployment"]
+        direction LR
+        F[Train 4 regressors] --> G[GridSearchCV<br/>tree models]
+        G --> H[Evaluate<br/>MAE · MSE · RMSE · R²]
+        H --> I[Save models<br/>joblib]
+        I --> J[FastAPI web app<br/>+ Streamlit]
+    end
+    P1 --> P2
 ```
 
 ### Step 1: Exploratory Data Analysis (EDA)
