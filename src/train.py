@@ -1,5 +1,5 @@
 """Train the four final regression models with the settings tuned in
-notebooks/energy_model.ipynb and save them to models/.
+4_Project_Source_Code/energy_model.ipynb and save them to models/.
 
 Run from the project root:
     .venv/bin/python -m src.train
@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
 from src.features import TARGET, build_preprocessor  # noqa: E402
 
 RANDOM_STATE = 42
-DATA_PATH = ROOT / "data" / "smart_home_energy_consumption_large.csv"
+DATA_PATH = ROOT / "3_Project_Dataset" / "smart_home_energy_consumption_large.csv"
 MODEL_DIR = ROOT / "models"
 
 # Best hyperparameters found by GridSearchCV in the notebook (sections 8 and 9)

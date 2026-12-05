@@ -23,6 +23,17 @@
 
 ---
 
+## Project Submission
+
+| # | Deliverable | Location |
+|---|---|---|
+| 1 | Project Report (PDF) | [`1_Project_Report/Home_Energy_Atelier_Project_Report.pdf`](1_Project_Report/Home_Energy_Atelier_Project_Report.pdf) |
+| 2 | Project Presentation (PPTX) | [`2_Project_Presentation/Home_Energy_Atelier_Presentation.pptx`](2_Project_Presentation/Home_Energy_Atelier_Presentation.pptx) (speaker notes and viva questions: [`Speaker_Notes_and_Viva_Questions.docx`](2_Project_Presentation/Speaker_Notes_and_Viva_Questions.docx)) |
+| 3 | Project Dataset | [`3_Project_Dataset/smart_home_energy_consumption_large.csv`](3_Project_Dataset/smart_home_energy_consumption_large.csv) (complete, 100,000 rows) |
+| 4 | Project Source Code (Jupyter Notebook) | [`4_Project_Source_Code/energy_model.ipynb`](4_Project_Source_Code/energy_model.ipynb) |
+
+---
+
 ## Table of Contents
 
 1. [Project Overview](#1-project-overview)
@@ -111,7 +122,7 @@ Course: **Machine Learning (MLC)**, 5th Semester
 ## 5. Dataset
 
 - **Source:** [Smart Home Energy Consumption, Kaggle](https://www.kaggle.com/datasets/mexwell/smart-home-energy-consumption)
-- **File:** `data/smart_home_energy_consumption_large.csv`
+- **File:** [`3_Project_Dataset/smart_home_energy_consumption_large.csv`](3_Project_Dataset/smart_home_energy_consumption_large.csv)
 - **Size:** 100,000 rows × 8 columns, **0 missing values**, **0 duplicate rows**
 - **Period:** 1 Jan 2023 to 31 Dec 2023, 500 homes
 
@@ -126,7 +137,7 @@ Course: **Machine Learning (MLC)**, 5th Semester
 | `Season` | Categorical (4) | Winter, Spring, Summer, Fall | One-hot encoded |
 | `Household Size` | Integer | 1–5 people | Numeric feature |
 
-The full data dictionary is in [`outputs/data_dictionary.md`](outputs/data_dictionary.md).
+The full data dictionary is in [`3_Project_Dataset/data_dictionary.md`](3_Project_Dataset/data_dictionary.md).
 
 ---
 
@@ -298,21 +309,26 @@ flowchart TB
 
 ```
 smart-energy-project/
-├── data/
-│   └── smart_home_energy_consumption_large.csv   # Kaggle dataset
-├── notebooks/
+├── 1_Project_Report/
+│   └── Home_Energy_Atelier_Project_Report.pdf         # Project report (PDF)
+├── 2_Project_Presentation/
+│   ├── Home_Energy_Atelier_Presentation.pptx          # 10-slide presentation
+│   └── Speaker_Notes_and_Viva_Questions.docx          # Speaker notes + predicted viva Q&A
+├── 3_Project_Dataset/
+│   ├── smart_home_energy_consumption_large.csv        # Complete Kaggle dataset (100,000 rows)
+│   └── data_dictionary.md                             # Column descriptions
+├── 4_Project_Source_Code/
 │   └── energy_model.ipynb      # EDA, training, tuning, evaluation (explained step by step)
 ├── src/
 │   ├── features.py             # Shared preprocessing pipeline
 │   └── train.py                # Reproducible training script → models/
 ├── models/                     # Saved preprocessor + 4 models (joblib) + metadata.json
-├── outputs/                    # Plots, metrics table, data dictionary
+├── outputs/                    # Plots and metrics tables
 ├── frontend/                   # Liquid-glass web app (index.html, styles.css, app.js)
-├── docs/assets/                # README banner, logo and screenshots
+├── docs/                       # README assets; report source (docs/report/report.html)
 ├── server.py                   # FastAPI backend + static file server
 ├── app.py                      # Streamlit app
-├── requirements.txt            # Pinned dependencies
-└── Smart Home Energy Consumption Prediction.pdf / .pptx   # Presentation
+└── requirements.txt            # Pinned dependencies
 ```
 
 ---
@@ -364,7 +380,7 @@ On Windows, use `.venv\Scripts\pip` and `.venv\Scripts\python` instead of `.venv
 **Or open the notebook**
 
 ```bash
-.venv/bin/jupyter notebook notebooks/energy_model.ipynb
+.venv/bin/jupyter notebook 4_Project_Source_Code/energy_model.ipynb
 ```
 
 ---

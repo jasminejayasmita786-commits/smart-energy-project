@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Home Energy Consumption Prediction: Project Report</title>
+<!-- Source of 1_Project_Report/Home_Energy_Atelier_Project_Report.pdf.
+     Rebuild: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+       --print-to-pdf=1_Project_Report/Home_Energy_Atelier_Project_Report.pdf docs/report/report.html -->
+<style>
+  @page { size: A4; margin: 22mm 20mm 20mm 22mm;
+    @bottom-center { content: counter(page); font: 9pt "Avenir Next", "Helvetica Neue", sans-serif; color: #8a7276; }
+    @top-right { content: "Smart Home Energy Consumption Prediction"; font: 8pt "Avenir Next", "Helvetica Neue", sans-serif; color: #a98f90; }
+  }
+  @page cover { margin: 0; @bottom-center { content: none; } @top-right { content: none; } }
+  @page front { @top-right { content: none; } }
+
+  :root { --wine: #5a1626; --wine2: #7a2638; --rose: #9c4a55; --champ: #c9a66b; --ink: #241519; --muted: #6b5a5d; --line: #e6d6d3; --tint: #f8f0ee; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10.5pt/1.55 "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+  h1, h2, h3, .serif { font-family: "Iowan Old Style", Charter, Georgia, serif; color: var(--wine); font-weight: 600; }
+  h1 { font-size: 21pt; margin: 0 0 4mm; break-before: page; padding-bottom: 2.5mm; border-bottom: 1.5px solid var(--champ); }
+  h1 .num { color: var(--champ); margin-right: 3mm; }
+  h2 { font-size: 13.5pt; margin: 6mm 0 2mm; color: var(--wine2); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; color: var(--rose); break-after: avoid; }
+  p { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  code { font: 9pt "SF Mono", Menlo, monospace; background: var(--tint); padding: 0 1mm; border-radius: 1mm; color: var(--wine); }
+  strong { color: #3a0f19; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th { background: var(--wine); color: #f7ebe6; text-align: left; font-weight: 600; padding: 1.8mm 2.2mm; }
+  td { padding: 1.6mm 2.2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--tint); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { font-weight: 700; color: var(--wine); }
+  .caption { font-size: 8.5pt; color: var(--muted); text-align: center; margin: -2mm 0 4mm; font-style: italic; }
+
+  figure { margin: 3mm 0 5mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid var(--line); border-radius: 2mm; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; font-style: italic; }
+  .w70 img { width: 58%; } .w60 img { width: 46%; } .w85 img { width: 74%; }
+  .pair { display: flex; gap: 4mm; } .pair figure { flex: 1; margin-top: 0; }
+
+  .callout { background: var(--tint); border-left: 3px solid var(--wine2); padding: 3mm 4mm; margin: 3mm 0 4mm; border-radius: 0 2mm 2mm 0; break-inside: avoid; }
+  .callout p:last-child { margin: 0; }
+  .stats { display: flex; gap: 3mm; margin: 3mm 0 5mm; }
+  .stat { flex: 1; border: 1px solid var(--line); border-radius: 2.5mm; padding: 3mm; text-align: center; background: #fff; }
+  .stat b { display: block; font: 600 17pt "Iowan Old Style", Georgia, serif; color: var(--wine); }
+  .stat span { font-size: 8.5pt; color: var(--muted); }
+  .eq { text-align: center; font: italic 11pt "Iowan Old Style", Georgia, serif; margin: 2mm 0 3mm; color: #3a0f19; }
+
+  /* cover */
+  .cover { page: cover; height: 297mm; position: relative; color: #f7ebe6; overflow: hidden;
+    background: radial-gradient(120% 80% at 15% 10%, #6e1d31 0%, #3a0d18 45%, #1a050b 100%); }
+  .cover .glow { position: absolute; width: 140mm; height: 140mm; border-radius: 50%; filter: blur(30mm); opacity: .5; }
+  .cover .g1 { background: #9c4a55; right: -40mm; top: 30mm; } .cover .g2 { background: #c9a66b; left: -50mm; bottom: -40mm; opacity: .22; }
+  .cover .inner { position: absolute; inset: 30mm 24mm 26mm; display: flex; flex-direction: column; }
+  .cover img.logo { width: 30mm; height: 30mm; border-radius: 7mm; box-shadow: 0 6mm 14mm rgba(0,0,0,.45); }
+  .cover .kicker { margin-top: 14mm; letter-spacing: .35em; font-size: 9pt; color: #ecc9a0; font-weight: 600; }
+  .cover h1.t { break-before: auto; border: 0; color: #f7ebe6; font-size: 34pt; line-height: 1.12; margin: 5mm 0 4mm; padding: 0; }
+  .cover .sub { font-size: 13pt; color: #d8bfbb; max-width: 140mm; }
+  .cover .glass { margin-top: auto; background: rgba(255,240,236,.08); border: 1px solid rgba(255,240,236,.22); border-radius: 5mm; padding: 6mm 7mm; }
+  .cover .glass h4 { margin: 0 0 3mm; font-size: 8.5pt; letter-spacing: .3em; color: #ecc9a0; font-weight: 600; }
+  .cover .team { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; font: 13pt "Iowan Old Style", Georgia, serif; }
+  .cover .meta { display: flex; justify-content: space-between; margin-top: 6mm; font-size: 9.5pt; color: #d8bfbb; }
+
+  .front { page: front; }
+  .front h1 { break-before: page; }
+  .toc { list-style: none; padding: 0; font-size: 10.5pt; }
+  .toc li { display: flex; border-bottom: 1px dotted var(--line); padding: 1.3mm 0; margin: 0; }
+  .toc li span:first-child { width: 10mm; color: var(--champ); font-weight: 600; }
+  .toc li.sub { padding-left: 10mm; font-size: 9.5pt; color: var(--muted); }
+  pre { font: 8.8pt/1.45 "SF Mono", Menlo, monospace; background: var(--tint); border: 1px solid var(--line); border-radius: 2mm; padding: 3mm 4mm; white-space: pre-wrap; break-inside: avoid; }
+  .arch { display: flex; align-items: stretch; gap: 2mm; margin: 3mm 0 5mm; break-inside: avoid; }
+  .arch div { flex: 1; border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.5mm; font-size: 8.8pt; background: #fff; }
+  .arch div b { display: block; color: var(--wine); font-size: 9.5pt; margin-bottom: 1mm; }
+  .arch i { align-self: center; color: var(--champ); font-style: normal; font-size: 14pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="inner">
+    <img class="logo" src="../assets/logo.png" alt="Home Energy Atelier logo">
+    <div class="kicker">MACHINE LEARNING · 5TH SEMESTER · PROJECT REPORT</div>
+    <h1 class="t">Smart Home Energy<br>Consumption Prediction</h1>
+    <div class="sub">Predicting appliance energy use (kWh) and electricity cost (₹) with four regression models, deployed as the <em>Home Energy Atelier</em> web application.</div>
+    <div class="glass">
+      <h4>SUBMITTED BY</h4>
+      <div class="team"><div>Sabina Khan</div><div>Ayush Kumar</div><div>Anshuman Barik</div><div>Jasmine Jayasmita</div></div>
+      <div class="meta"><span>Course: Machine Learning (MLC)</span><span>5th Semester</span><span>December 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRONT MATTER ============ -->
+<section class="front">
+<h1>Acknowledgement</h1>
+<p>We would like to express our sincere gratitude to our faculty and the department for their guidance and encouragement throughout this project, and for giving us the opportunity to apply the concepts of the Machine Learning course to a real-world problem.</p>
+<p>We also thank the author of the <em>Smart Home Energy Consumption</em> dataset on Kaggle for making the data publicly available, and the open-source communities behind Python, pandas, NumPy, scikit-learn, Matplotlib, FastAPI and Streamlit, whose tools made this work possible.</p>
+<p>Finally, we thank each other: this project was a team effort, and every member contributed to its analysis, modelling, application and presentation.</p>
+<p style="margin-top:10mm"><strong>Sabina Khan · Ayush Kumar · Anshuman Barik · Jasmine Jayasmita</strong></p>
+
+<h1>Abstract</h1>
+<p>Households receive a single monthly electricity bill but rarely know which appliances are responsible for it. This project builds a machine learning system that predicts the energy consumed by a household appliance in a single reading, in kilowatt-hours (kWh), and converts it into an estimated cost in Indian Rupees.</p>
+<p>We used the Kaggle <em>Smart Home Energy Consumption</em> dataset of 100,000 appliance readings from 500 homes across 2023. After exploratory analysis, we dropped the home identifier, engineered time features (hour, month and day of week) and one-hot encoded the appliance type and season. On an 80/20 train-test split, we trained and compared four regression models: Linear Regression, Polynomial Regression (degree 2), a Decision Tree and a Random Forest. The tree models were tuned with <code>GridSearchCV</code> and k-fold cross-validation, and every model was evaluated with MAE, MSE, RMSE and R².</p>
+<p>All four models performed almost identically, with test R² between 0.7559 and 0.7576 and RMSE of about 0.58 kWh. Polynomial Regression scored marginally best. Our key finding is that <strong>appliance type alone explains about 75.6% of the variation in energy use</strong>: predicting each appliance's average consumption already achieves R² = 0.7575. Temperature, season, household size and time of day have near-zero influence, and the remaining variation behaves like random noise. The performance ceiling is therefore set by the data rather than by the choice of algorithm.</p>
+<p>Finally, the trained models were saved with joblib and deployed through a FastAPI backend and a custom web application, <em>Home Energy Atelier</em>, which offers predictions, cost estimates, model comparison, insights and a monthly bill planner.</p>
+<p><strong>Keywords:</strong> machine learning, regression, energy consumption prediction, smart home, feature engineering, one-hot encoding, random forest, decision tree, polynomial regression, GridSearchCV, cross-validation, FastAPI.</p>
+
+<h1>Table of Contents</h1>
+<ul class="toc">
+  <li><span>1</span><span>Introduction</span></li>
+  <li><span>2</span><span>Problem Statement and Objectives</span></li>
+  <li><span>3</span><span>Background: Concepts and Algorithms</span></li>
+  <li><span>4</span><span>Dataset Description and Exploratory Analysis</span></li>
+  <li><span>5</span><span>Methodology</span></li>
+  <li><span>6</span><span>Results and Discussion</span></li>
+  <li><span>7</span><span>Key Findings</span></li>
+  <li><span>8</span><span>System Implementation: The Web Application</span></li>
+  <li><span>9</span><span>Tools and Technologies</span></li>
+  <li><span>10</span><span>Conclusion</span></li>
+  <li><span>11</span><span>Limitations and Future Scope</span></li>
+  <li><span></span><span>References</span></li>
+  <li><span>A</span><span>Appendix A: Project Files and How to Run</span></li>
+</ul>
+<h2>List of Figures</h2>
+<ul class="toc">
+  <li class="sub"><span>4.1</span><span>Distribution of the target, energy consumption (kWh)</span></li>
+  <li class="sub"><span>4.2</span><span>Energy consumption by appliance type</span></li>
+  <li class="sub"><span>4.3</span><span>Correlation heatmap of numeric features</span></li>
+  <li class="sub"><span>5.1</span><span>Decision Tree tuning curve (GridSearchCV)</span></li>
+  <li class="sub"><span>6.1</span><span>Comparison of the four models on MAE, MSE, RMSE and R²</span></li>
+  <li class="sub"><span>6.2</span><span>Actual vs predicted energy for each model</span></li>
+  <li class="sub"><span>6.3</span><span>Residual distribution</span></li>
+  <li class="sub"><span>7.1</span><span>Feature importance of the tree models</span></li>
+  <li class="sub"><span>8.1–8.4</span><span>Web application: Predict, Compare, Insights and Planner</span></li>
+</ul>
+</section>
+
+<!-- ============ MAIN ============ -->
+<section class="main">
+
+<h1><span class="num">1</span>Introduction</h1>
+<h2>1.1 Background</h2>
+<p>Electricity is one of the largest recurring expenses for a household, and residential demand continues to grow as homes add air conditioners, heaters and other high-power appliances. Yet the monthly bill reports only a single total. A family cannot easily tell whether the heater, the refrigerator or the washing machine is responsible for most of it.</p>
+<p>Smart homes are changing this. Smart plugs and smart meters now record the consumption of individual appliances, producing large volumes of data. This data becomes valuable only when it is turned into answers a person can act on, such as <em>"How much energy will this appliance use, and what will it cost me?"</em> Machine learning is well suited to this task: it can learn the relationship between an appliance, the conditions of use and the energy consumed, and generalise it to new situations.</p>
+<h2>1.2 Motivation: why this idea</h2>
+<ul>
+  <li><strong>A real, everyday problem.</strong> Every household pays an electricity bill, but few understand what drives it.</li>
+  <li><strong>Sustainability.</strong> Knowing which appliances drive consumption helps families cut waste and reduce their carbon footprint.</li>
+  <li><strong>A complete machine learning exercise.</strong> The data mixes categorical (appliance, season), temporal (date, time) and numeric (temperature, household size) features, so the project exercises every core skill of the course: preprocessing, encoding, model selection, tuning and evaluation.</li>
+  <li><strong>A useful end product.</strong> The models are deployed in a web application that a non-technical user can operate.</li>
+</ul>
+<h2>1.3 Scope of the report</h2>
+<p>Chapter 2 states the problem and objectives. Chapter 3 summarises the algorithms and metrics used. Chapter 4 describes the dataset and our exploratory analysis. Chapter 5 explains the methodology, Chapter 6 presents and discusses the results, and Chapter 7 summarises the key findings. Chapter 8 describes the deployed application, Chapter 9 lists the technologies used, and Chapters 10 and 11 conclude and outline future work.</p>
+
+<h1><span class="num">2</span>Problem Statement and Objectives</h1>
+<h2>2.1 Problem statement</h2>
+<div class="callout"><p>Given the <strong>appliance type</strong>, the <strong>date and time</strong> of use, the <strong>outdoor temperature</strong>, the <strong>season</strong> and the <strong>household size</strong>, predict the <strong>energy consumed in that reading (kWh)</strong> and estimate its cost in rupees.</p></div>
+<p>Because the target is a continuous quantity, this is a <strong>supervised regression</strong> problem.</p>
+<h2>2.2 Objectives</h2>
+<ol>
+  <li>Explore and understand the dataset, and identify which features actually influence energy consumption.</li>
+  <li>Engineer time-based features (<code>hour</code>, <code>month</code>, <code>day_of_week</code>) and encode the categorical features appropriately.</li>
+  <li>Train and compare four regression algorithms on the same 80/20 train-test split: Linear, Polynomial (degree 2), Decision Tree and Random Forest regression.</li>
+  <li>Tune the tree-based models with <code>GridSearchCV</code> and cross-validation to prevent overfitting.</li>
+  <li>Evaluate every model with MAE, MSE, RMSE and R², and report the results in a single comparison table.</li>
+  <li>Deploy the trained models in an interactive application that also estimates electricity cost.</li>
+</ol>
+<h2>2.3 Expected outcome</h2>
+<p>A reproducible notebook and training script, a quantitative comparison of the four models, an explanation of which factors drive household energy use, and a working application that turns the models into a practical tool.</p>
+
+<h1><span class="num">3</span>Background: Concepts and Algorithms</h1>
+<h2>3.1 Supervised regression</h2>
+<p>In supervised learning, a model learns a mapping from input features <em>X</em> to a known target <em>y</em> using labelled examples. When <em>y</em> is continuous, as energy in kWh is, the task is <strong>regression</strong>. The model is trained on one part of the data and evaluated on a separate, unseen test set to estimate how well it generalises.</p>
+<h2>3.2 Linear Regression</h2>
+<p>Linear Regression models the target as a weighted sum of the features, and learns the weights by minimising the sum of squared errors (ordinary least squares):</p>
+<div class="eq">ŷ = β₀ + β₁x₁ + β₂x₂ + … + βₙxₙ</div>
+<p>It is fast, easy to interpret and a strong baseline, but it can only represent relationships that are linear in the features.</p>
+<h2>3.3 Polynomial Regression</h2>
+<p>Polynomial Regression expands the features with their powers and pairwise products, then fits a linear model on the expanded set. With degree 2, each feature <em>x</em> adds <em>x²</em>, and each pair adds <em>xᵢxⱼ</em>. This lets the model capture curvature and interactions (for example, temperature × heater) while still being trained as a linear model. In our case it expands 17 features to 170.</p>
+<h2>3.4 Decision Tree Regression</h2>
+<p>A Decision Tree recursively splits the data with yes/no questions on single features (for example, <em>"Is the appliance a heater?"</em>), choosing at each step the split that most reduces the squared error. A prediction is the average target of the training rows in the leaf the input reaches. Trees capture non-linear effects automatically, but an unrestricted tree memorises the training data, so its depth and minimum leaf size must be controlled.</p>
+<h2>3.5 Random Forest Regression</h2>
+<p>A Random Forest is an ensemble of decision trees. Each tree is trained on a bootstrap sample of the data and considers a random subset of features at each split; the forest's prediction is the average of all trees. This <em>bagging</em> reduces the variance of individual trees and usually improves generalisation.</p>
+<h2>3.6 Hyperparameter tuning and cross-validation</h2>
+<p><strong>Hyperparameters</strong> (such as tree depth or the number of trees) are set before training rather than learned. <code>GridSearchCV</code> evaluates every combination in a grid using <strong>k-fold cross-validation</strong>: the training data is split into <em>k</em> folds, the model is trained on <em>k − 1</em> folds and validated on the remaining one, and this is repeated <em>k</em> times. The combination with the best average score is then refitted on all training data.</p>
+<h2>3.7 Evaluation metrics</h2>
+<table>
+  <tr><th style="width:18%">Metric</th><th style="width:34%">Definition</th><th>Interpretation</th></tr>
+  <tr><td><strong>MAE</strong></td><td>mean of |y − ŷ|</td><td>Average absolute error, in kWh. Easy to explain.</td></tr>
+  <tr><td><strong>MSE</strong></td><td>mean of (y − ŷ)²</td><td>Squares errors, so large mistakes are penalised more.</td></tr>
+  <tr><td><strong>RMSE</strong></td><td>√MSE</td><td>Same units as the target (kWh); the "typical" error size.</td></tr>
+  <tr><td><strong>R²</strong></td><td>1 − SS<sub>res</sub> / SS<sub>tot</sub></td><td>Share of the variance in the target explained by the model. 1 is perfect; 0 is no better than predicting the mean.</td></tr>
+</table>
+
+<h1><span class="num">4</span>Dataset Description and Exploratory Analysis</h1>
+<h2>4.1 Source and size</h2>
+<p>We used the <em>Smart Home Energy Consumption</em> dataset published on Kaggle [1]. Each row is one appliance reading in one home.</p>
+<div class="stats">
+  <div class="stat"><b>100,000</b><span>readings (rows)</span></div>
+  <div class="stat"><b>8</b><span>columns</span></div>
+  <div class="stat"><b>500</b><span>homes, all of 2023</span></div>
+  <div class="stat"><b>0</b><span>missing or duplicate rows</span></div>
+</div>
+<h2>4.2 Data dictionary</h2>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Description</th><th>How we used it</th></tr>
+  <tr><td><code>Home ID</code></td><td>Integer</td><td>Home identifier, 1–500</td><td>Dropped: identifier, not a feature</td></tr>
+  <tr><td><code>Appliance Type</code></td><td>Categorical (10)</td><td>Fridge, Oven, Dishwasher, Heater, Microwave, Air Conditioning, Computer, TV, Washing Machine, Lights</td><td>One-hot encoded</td></tr>
+  <tr><td><code>Energy Consumption (kWh)</code></td><td>Float</td><td>Energy used in the reading, 0.10–5.00</td><td><strong>Target</strong></td></tr>
+  <tr><td><code>Time</code></td><td>HH:MM</td><td>Time of the reading</td><td>→ <code>hour</code></td></tr>
+  <tr><td><code>Date</code></td><td>YYYY-MM-DD</td><td>Date of the reading (2023)</td><td>→ <code>month</code>, <code>day_of_week</code></td></tr>
+  <tr><td><code>Outdoor Temperature (°C)</code></td><td>Float</td><td>−10 to 40 °C</td><td>Numeric feature</td></tr>
+  <tr><td><code>Season</code></td><td>Categorical (4)</td><td>Winter, Spring, Summer, Fall</td><td>One-hot encoded</td></tr>
+  <tr><td><code>Household Size</code></td><td>Integer</td><td>1–5 people</td><td>Numeric feature</td></tr>
+</table>
+<p>The complete data dictionary is supplied with the dataset in <code>3_Project_Dataset/data_dictionary.md</code>.</p>
+
+<h2>4.3 Exploratory data analysis</h2>
+<p>The dataset was already clean: there were no missing values and no duplicate rows, so no imputation was needed. The target ranges from 0.10 to 5.00 kWh and is right-skewed: most readings are below 2 kWh, with a long tail of high-consumption readings (Figure 4.1).</p>
+<figure class="w70"><img src="../../outputs/01_target_distribution.png" alt="Histogram of energy consumption"><figcaption>Figure 4.1: Distribution of the target, energy consumption (kWh).</figcaption></figure>
+<p>Grouping by appliance reveals the dominant pattern in the data (Figure 4.2). Heaters and air conditioners use about 3.5 kWh per reading on average (range 2–5 kWh), fridges only about 0.3 kWh (0.1–0.5), and every other appliance about 1.1 kWh (0.2–2). Within each appliance, values are spread almost uniformly between these bounds.</p>
+<figure class="w85"><img src="../../outputs/02_energy_by_appliance.png" alt="Energy by appliance type"><figcaption>Figure 4.2: Energy consumption by appliance type.</figcaption></figure>
+<p>By contrast, the numeric features are essentially uncorrelated with the target (Figure 4.3). Outdoor temperature, household size, hour, month and day of week all have correlations of approximately zero with energy use. The features are also uncorrelated with one another; even outdoor temperature shows no relationship with month, another sign that the data may be synthetic.</p>
+<figure class="w60"><img src="../../outputs/03_correlation_heatmap.png" alt="Correlation heatmap"><figcaption>Figure 4.3: Correlation heatmap of numeric features.</figcaption></figure>
+<div class="callout"><p><strong>EDA takeaway:</strong> appliance type is by far the most informative feature. The other features carry little or no signal, which suggests that model complexity will add little and that the achievable accuracy is limited by the data.</p></div>
+
+<h1><span class="num">5</span>Methodology</h1>
+<p>The full workflow is implemented in the Jupyter notebook <code>4_Project_Source_Code/energy_model.ipynb</code>, and reproduced for deployment by the training script <code>src/train.py</code>.</p>
+<div class="arch">
+  <div><b>1 · EDA</b>Distributions, missing values, correlations</div><i>›</i>
+  <div><b>2 · Features</b>Drop Home ID; hour, month, day_of_week</div><i>›</i>
+  <div><b>3 · Encode &amp; scale</b>One-hot (drop first), StandardScaler in a Pipeline</div><i>›</i>
+  <div><b>4 · Split</b>80/20, random_state = 42</div>
+</div>
+<div class="arch">
+  <div><b>5 · Train</b>Linear, Polynomial, Decision Tree, Random Forest</div><i>›</i>
+  <div><b>6 · Tune</b>GridSearchCV with k-fold CV</div><i>›</i>
+  <div><b>7 · Evaluate</b>MAE, MSE, RMSE, R² on the test set</div><i>›</i>
+  <div><b>8 · Deploy</b>joblib → FastAPI → web app</div>
+</div>
+<h2>5.1 Feature engineering</h2>
+<ul>
+  <li><strong>Dropped <code>Home ID</code>.</strong> It is a label, not a property of the home. Treating it as a number would let the models learn meaningless patterns or memorise individual homes.</li>
+  <li><strong>Extracted time features.</strong> <code>hour</code> from <code>Time</code>; <code>month</code> and <code>day_of_week</code> from <code>Date</code>. These let the models test for daily, weekly and seasonal effects.</li>
+</ul>
+<h2>5.2 Encoding and scaling</h2>
+<ul>
+  <li><strong>One-hot encoding</strong> of <code>Appliance Type</code> (10 categories) and <code>Season</code> (4). These categories have no natural order, so label encoding (0, 1, 2…) would introduce a false ranking. We used <code>drop="first"</code> to avoid the <em>dummy-variable trap</em>, the perfect multicollinearity that arises when all dummy columns are kept.</li>
+  <li><strong>Standardisation</strong> with <code>StandardScaler</code> (mean 0, standard deviation 1) for the linear and polynomial models. Tree models split on thresholds and do not need scaling.</li>
+  <li>After encoding, each reading is described by <strong>17 features</strong>: 5 numeric, 9 appliance dummies and 3 season dummies.</li>
+</ul>
+<h2>5.3 Preventing data leakage</h2>
+<p>The encoder and scaler are wrapped with each model in a scikit-learn <code>Pipeline</code> built on a <code>ColumnTransformer</code>. As a result, encoding and scaling statistics are learned from the training data only, and inside each cross-validation fold only from that fold's training portion. No information from the test set reaches the model during training.</p>
+<h2>5.4 Train-test split</h2>
+<p>The data was split 80/20 into 80,000 training rows and 20,000 test rows using <code>train_test_split</code> with <code>random_state=42</code>, so that the split, and therefore every result in this report, is reproducible. The test set was used only once, for the final evaluation.</p>
+<h2>5.5 Models</h2>
+<table>
+  <tr><th>Model</th><th>Pipeline</th><th>Notes</th></tr>
+  <tr><td><strong>Linear Regression</strong></td><td>StandardScaler → LinearRegression</td><td>Baseline</td></tr>
+  <tr><td><strong>Polynomial Regression</strong></td><td>StandardScaler → PolynomialFeatures(2) → LinearRegression</td><td>17 → 170 features</td></tr>
+  <tr><td><strong>Decision Tree</strong></td><td>One-hot → DecisionTreeRegressor</td><td>Tuned with GridSearchCV</td></tr>
+  <tr><td><strong>Random Forest</strong></td><td>One-hot → RandomForestRegressor</td><td>Tuned with GridSearchCV</td></tr>
+</table>
+<h2>5.6 Hyperparameter tuning</h2>
+<table>
+  <tr><th>Model</th><th>Search grid</th><th>CV</th><th>Best setting</th></tr>
+  <tr><td><strong>Decision Tree</strong></td><td><code>max_depth</code> ∈ {3, 5, 8, 12, 16, None}<br><code>min_samples_leaf</code> ∈ {1, 10, 50, 200}</td><td>5-fold</td><td>max_depth = 12<br>min_samples_leaf = 200</td></tr>
+  <tr><td><strong>Random Forest</strong></td><td><code>n_estimators</code> ∈ {100, 200}<br><code>max_depth</code> ∈ {8, 12, None}<br><code>min_samples_leaf</code> ∈ {5, 20}</td><td>3-fold</td><td>200 trees, max_depth = 12<br>min_samples_leaf = 20</td></tr>
+</table>
+<p>The scoring metric was negative RMSE. The forest used 3-fold rather than 5-fold cross-validation because it is much slower to train. Figure 5.1 shows the tuning curve for the Decision Tree: very shallow trees underfit, and deep trees with small leaves overfit, so validation error is lowest at a moderate depth with large leaves.</p>
+<figure class="w70"><img src="../../outputs/04_decision_tree_tuning.png" alt="Decision tree tuning curve"><figcaption>Figure 5.1: Decision Tree tuning curve from GridSearchCV (cross-validated RMSE).</figcaption></figure>
+<h2>5.7 Model persistence</h2>
+<p>The training script <code>src/train.py</code> fits the preprocessing pipeline and the four tuned models on the training data and saves them to <code>models/</code> with <code>joblib</code>, together with a <code>metadata.json</code> file containing the test metrics. The deployed application loads these files once at startup, so no training happens when a user requests a prediction.</p>
+
+<h1><span class="num">6</span>Results and Discussion</h1>
+<h2>6.1 Test-set performance</h2>
+<p>Table 6.1 reports the performance of each model on the 20,000 held-out test readings. The final row is a simple benchmark that predicts the average consumption of each appliance type.</p>
+<table>
+  <tr><th>Model</th><th class="n">MAE</th><th class="n">MSE</th><th class="n">RMSE</th><th class="n">Test R²</th><th class="n">Train R²</th></tr>
+  <tr><td>Linear Regression</td><td class="n">0.4760</td><td class="n">0.3411</td><td class="n">0.5840</td><td class="n">0.7575</td><td class="n">0.7553</td></tr>
+  <tr class="best"><td>Polynomial Regression (deg 2)</td><td class="n">0.4760</td><td class="n">0.3410</td><td class="n">0.5839</td><td class="n">0.7576</td><td class="n">0.7556</td></tr>
+  <tr><td>Decision Tree (tuned)</td><td class="n">0.4769</td><td class="n">0.3434</td><td class="n">0.5860</td><td class="n">0.7559</td><td class="n">0.7572</td></tr>
+  <tr><td>Random Forest (tuned)</td><td class="n">0.4764</td><td class="n">0.3419</td><td class="n">0.5847</td><td class="n">0.7569</td><td class="n">0.7659</td></tr>
+  <tr><td><em>Appliance-average benchmark</em></td><td class="n">–</td><td class="n">–</td><td class="n">0.5840</td><td class="n">0.7575</td><td class="n">–</td></tr>
+</table>
+<div class="caption">Table 6.1: Test-set metrics (energy in kWh). Best values in bold.</div>
+<figure><img src="../../outputs/05_model_comparison.png" alt="Model comparison bar charts"><figcaption>Figure 6.1: Comparison of the four models on MAE, MSE, RMSE and R².</figcaption></figure>
+<h2>6.2 Discussion</h2>
+<ul>
+  <li><strong>The models tie.</strong> Polynomial Regression has the best test R² (0.7576) and RMSE (0.5839 kWh), but the gap between the best and worst model is only 0.0017 R². In practical terms, all four models are equally accurate.</li>
+  <li><strong>Practical error.</strong> An RMSE of about 0.58 kWh means a typical prediction is off by roughly ±0.58 kWh, or about ±₹4.70 per reading at ₹8 per unit.</li>
+  <li><strong>No overfitting.</strong> Training and test R² are almost identical for every model. Even the Random Forest, the most flexible model, is only 0.009 higher on training data, which shows that tuning successfully prevented it from memorising noise.</li>
+  <li><strong>Matching the benchmark.</strong> The best model is no better than predicting each appliance's average. The models have learned the appliance averages, and there is no further signal for them to learn.</li>
+</ul>
+<figure class="w70"><img src="../../outputs/06_actual_vs_predicted.png" alt="Actual vs predicted"><figcaption>Figure 6.2: Actual vs predicted energy for each model. Predictions cluster into horizontal bands, one per appliance group.</figcaption></figure>
+<p>Figure 6.2 makes the behaviour visible. Each model predicts a small number of distinct levels, essentially one per appliance group (about 0.3, 1.1 and 3.5 kWh), while the actual values are spread evenly around each level. The residuals (Figure 6.3) are centred on zero, symmetric and almost identical for all four models, which indicates the models are unbiased. Their flat-topped shape, bounded at about ±1.6 kWh, reflects variation within each appliance that the features cannot explain.</p>
+<figure class="w70"><img src="../../outputs/08_residual_distribution.png" alt="Residual distribution"><figcaption>Figure 6.3: Distribution of residuals (actual − predicted) for each model.</figcaption></figure>
+<h2>6.3 Why the complex models do not win</h2>
+<p>Random Forests normally outperform linear models on non-linear problems. Here they do not, because the underlying signal is simple: energy use depends almost entirely on which appliance is used, and one-hot encoding lets even a linear model learn a separate average for each appliance exactly. The remaining variation is random with respect to every available feature, so additional model flexibility has nothing to capture. In the language of the bias–variance trade-off, the remaining error is <strong>irreducible noise</strong>, not bias or variance.</p>
+
+<h1><span class="num">7</span>Key Findings</h1>
+<div class="stats">
+  <div class="stat"><b>75.6%</b><span>of variance explained by appliance type</span></div>
+  <div class="stat"><b>98.5%</b><span>of Random Forest importance on appliance features</span></div>
+  <div class="stat"><b>0.0017</b><span>R² gap between best and worst model</span></div>
+  <div class="stat"><b>±0.58</b><span>kWh typical error (RMSE)</span></div>
+</div>
+<ol>
+  <li><strong>Appliance type explains about 75% of the variation in energy use.</strong> Predicting the average consumption of each appliance gives R² = 0.7575, the same as our best model.</li>
+  <li><strong>Heaters and air conditioners dominate consumption.</strong> They use about 3.5 kWh per reading (2–5 kWh), compared with about 1.1 kWh for most appliances and 0.3 kWh for fridges.</li>
+  <li><strong>Temperature, season, household size and time of day have almost no effect.</strong> Their correlations with energy use are near zero, and together they receive under 2% of the Random Forest's feature importance (Figure 7.1).</li>
+  <li><strong>All four models perform the same.</strong> Once appliance type is one-hot encoded, the extra flexibility of trees and forests does not help.</li>
+  <li><strong>The remaining ~25% is noise, and the dataset is likely synthetic.</strong> Within each appliance, consumption is spread almost uniformly at random, with none of the daily or seasonal patterns that real meter data shows. Higher accuracy will require richer data, not a more complex algorithm.</li>
+</ol>
+<figure class="w60"><img src="../../outputs/09_feature_importance.png" alt="Feature importance"><figcaption>Figure 7.1: Feature importance of the tuned Decision Tree and Random Forest. Appliance dummies dominate; Heater alone accounts for about 41%.</figcaption></figure>
+<div class="callout"><p><strong>Lesson:</strong> knowing the ceiling of a dataset is itself a result. Reporting honestly that the data, not the model, limits accuracy is more valuable than chasing marginal gains with more complex algorithms.</p></div>
+
+<h1><span class="num">8</span>System Implementation: The Web Application</h1>
+<p>To make the models useful to a non-technical user, we built <em>Home Energy Atelier</em>, a web application with a burgundy "liquid-glass" design. It is served by a FastAPI backend and written in plain HTML, CSS and JavaScript with hand-drawn SVG charts. A simpler Streamlit version (<code>app.py</code>) is also included.</p>
+<h2>8.1 Architecture</h2>
+<div class="arch">
+  <div><b>Dataset</b>Kaggle CSV, 100,000 rows</div><i>›</i>
+  <div><b>Training (offline)</b><code>src/train.py</code>: preprocessing pipeline + 4 tuned models</div><i>›</i>
+  <div><b>Model store</b><code>models/*.joblib</code> + metadata.json</div><i>›</i>
+  <div><b>API</b>FastAPI + Uvicorn; Pydantic input validation</div><i>›</i>
+  <div><b>Interface</b>Web app (HTML/CSS/JS) or Streamlit</div>
+</div>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr>
+  <tr><td>GET</td><td><code>/api/meta</code></td><td>Appliances, seasons, models, per-model RMSE/R² and appliance statistics</td></tr>
+  <tr><td>POST</td><td><code>/api/predict</code></td><td>Predicted kWh from all four models for one set of inputs</td></tr>
+  <tr><td>POST</td><td><code>/api/sweep</code></td><td>"What if" predictions while varying temperature, hour, household size or month</td></tr>
+  <tr><td>GET</td><td><code>/api/evaluation</code></td><td>Test metrics, sampled predictions, residuals, feature importance, correlations</td></tr>
+</table>
+<h2>8.2 Features</h2>
+<ul>
+  <li><strong>Predict:</strong> the user chooses the appliance, date, time, temperature, household size and model. The season is filled in automatically from the date (January–March Winter, April–June Spring, July–September Summer, October–December Fall). The app shows the predicted kWh, the cost at ₹8 per kWh, where the prediction falls among real readings, and all four models side by side. A "What if…" chart shows how the prediction changes as one input varies, which demonstrates live that temperature barely matters.</li>
+  <li><strong>Compare:</strong> the metrics table, a switchable metric chart, a train-vs-test overfitting check, actual-vs-predicted scatter and residuals.</li>
+  <li><strong>Insights:</strong> the 75% finding, feature importance, appliance consumption ranges and correlations.</li>
+  <li><strong>Planner:</strong> add appliances with uses per day to estimate daily and monthly energy and bill, with an adjustable tariff and CSV export.</li>
+</ul>
+<figure class="w70"><img src="../assets/predict.png" alt="Predict tab"><figcaption>Figure 8.1: Predict tab: inputs, predicted kWh and cost, all four models and the what-if chart.</figcaption></figure>
+<div class="pair" style="width:84%;margin:0 auto">
+  <figure><img src="../assets/compare.png" alt="Compare tab"><figcaption>Figure 8.2: Compare tab.</figcaption></figure>
+  <figure><img src="../assets/insights.png" alt="Insights tab"><figcaption>Figure 8.3: Insights tab.</figcaption></figure>
+</div>
+<figure class="w70"><img src="../assets/planner.png" alt="Planner tab"><figcaption>Figure 8.4: Planner tab: daily and monthly energy and bill estimate.</figcaption></figure>
+
+<h1><span class="num">9</span>Tools and Technologies</h1>
+<table>
+  <tr><th style="width:26%">Layer</th><th>Technologies</th></tr>
+  <tr><td><strong>Languages</strong></td><td>Python 3, JavaScript, HTML5, CSS3</td></tr>
+  <tr><td><strong>Data analysis</strong></td><td>pandas 3.1, NumPy 2.5</td></tr>
+  <tr><td><strong>Machine learning</strong></td><td>scikit-learn 1.9: LinearRegression, PolynomialFeatures, DecisionTreeRegressor, RandomForestRegressor, GridSearchCV, Pipeline, ColumnTransformer, OneHotEncoder, StandardScaler</td></tr>
+  <tr><td><strong>Visualisation</strong></td><td>Matplotlib 3.11 (notebook), custom SVG charts (web app)</td></tr>
+  <tr><td><strong>Model persistence</strong></td><td>joblib 1.6</td></tr>
+  <tr><td><strong>Backend / API</strong></td><td>FastAPI 0.165, Uvicorn 0.54, Pydantic</td></tr>
+  <tr><td><strong>Frontend</strong></td><td>Vanilla HTML/CSS/JS; CSS <code>backdrop-filter</code> and SVG filters for the liquid-glass effect</td></tr>
+  <tr><td><strong>Alternate UI</strong></td><td>Streamlit 1.67</td></tr>
+  <tr><td><strong>Development</strong></td><td>Jupyter Notebook, VS Code, Git and GitHub</td></tr>
+</table>
+
+<h1><span class="num">10</span>Conclusion</h1>
+<p>We built a complete machine learning pipeline to predict the energy consumption of household appliances from 100,000 smart-home readings. After careful preprocessing (dropping the identifier, engineering time features, one-hot encoding the categories and preventing leakage with pipelines), we trained, tuned and compared four regression models.</p>
+<p>All four models achieved a test R² of about 0.757 and a typical error of about 0.58 kWh (±₹4.70), with Polynomial Regression marginally best and no model overfitting. The analysis showed why: appliance type alone explains about 75.6% of the variation, the remaining features carry almost no signal, and the leftover variation behaves like random noise. The accuracy ceiling is set by the data, not by the algorithm, and the simplest model, Linear Regression, is the most sensible choice for deployment.</p>
+<p>Finally, we deployed the models through a FastAPI backend and the <em>Home Energy Atelier</em> web application, which turns the predictions into cost estimates, comparisons, insights and a monthly bill planner that a non-technical user can understand. The project met all six of its objectives.</p>
+
+<h1><span class="num">11</span>Limitations and Future Scope</h1>
+<h2>11.1 Limitations</h2>
+<ul>
+  <li>The dataset appears to be synthetic: consumption within each appliance is uniformly random, so the results may not reflect real household behaviour.</li>
+  <li>The available features do not include appliance power rating, duration of use or occupancy, which are the main physical drivers of consumption.</li>
+  <li>The cost estimate uses a flat tariff (₹8 per kWh by default) rather than real slab-based billing.</li>
+</ul>
+<h2>11.2 Future scope</h2>
+<ul>
+  <li><strong>Richer data:</strong> appliance power rating, usage duration and real smart-meter readings, which would raise the accuracy ceiling.</li>
+  <li><strong>Time-series forecasting:</strong> predict next-day or next-month household usage with models such as ARIMA or LSTM.</li>
+  <li><strong>Gradient boosting:</strong> try XGBoost or LightGBM once more informative features are available.</li>
+  <li><strong>Live IoT integration:</strong> stream real-time readings from smart plugs into the application.</li>
+  <li><strong>Real tariffs:</strong> model Indian slab-based electricity billing for accurate bills.</li>
+  <li><strong>Carbon footprint:</strong> convert predicted kWh into CO₂ emissions to support sustainable choices.</li>
+</ul>
+
+<h1>References</h1>
+<ol>
+  <li>mexwell, <em>Smart Home Energy Consumption</em> dataset, Kaggle. https://www.kaggle.com/datasets/mexwell/smart-home-energy-consumption</li>
+  <li>F. Pedregosa et al., "Scikit-learn: Machine Learning in Python," <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825–2830, 2011.</li>
+  <li>L. Breiman, "Random Forests," <em>Machine Learning</em>, vol. 45, no. 1, pp. 5–32, 2001.</li>
+  <li>L. Breiman, J. Friedman, R. Olshen and C. Stone, <em>Classification and Regression Trees</em>. Wadsworth, 1984.</li>
+  <li>G. James, D. Witten, T. Hastie and R. Tibshirani, <em>An Introduction to Statistical Learning</em>, 2nd ed. Springer, 2021.</li>
+  <li>W. McKinney, "Data Structures for Statistical Computing in Python," <em>Proceedings of the 9th Python in Science Conference</em>, 2010.</li>
+  <li>scikit-learn documentation: User Guide (Pipelines, GridSearchCV, model evaluation). https://scikit-learn.org/stable/user_guide.html</li>
+  <li>FastAPI documentation. https://fastapi.tiangolo.com</li>
+</ol>
+
+<h1><span class="num">A</span>Appendix A: Project Files and How to Run</h1>
+<h2>A.1 Submission contents</h2>
+<table>
+  <tr><th>Folder</th><th>Contents</th></tr>
+  <tr><td><code>1_Project_Report/</code></td><td>This report (PDF)</td></tr>
+  <tr><td><code>2_Project_Presentation/</code></td><td>Presentation (PPTX), speaker notes and viva questions (DOCX)</td></tr>
+  <tr><td><code>3_Project_Dataset/</code></td><td>Complete dataset (CSV, 100,000 rows) and data dictionary</td></tr>
+  <tr><td><code>4_Project_Source_Code/</code></td><td>Jupyter notebook <code>energy_model.ipynb</code>: EDA, training, tuning and evaluation</td></tr>
+  <tr><td><code>src/</code>, <code>models/</code>, <code>outputs/</code></td><td>Training script, saved models, plots and metrics</td></tr>
+  <tr><td><code>server.py</code>, <code>frontend/</code>, <code>app.py</code></td><td>FastAPI backend, web app and Streamlit app</td></tr>
+</table>
+<h2>A.2 How to run</h2>
+<pre>git clone https://github.com/jasminejayasmita786-commits/smart-energy-project.git
+cd smart-energy-project
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# Notebook (EDA, training, evaluation)
+.venv/bin/jupyter notebook 4_Project_Source_Code/energy_model.ipynb
+
+# Optional: retrain and save the models
+.venv/bin/python -m src.train
+
+# Web app → http://localhost:8000
+.venv/bin/uvicorn server:app --port 8000
+
+# Streamlit app → http://localhost:8501
+.venv/bin/streamlit run app.py</pre>
+<p>On Windows, use <code>.venv\Scripts\pip</code> and <code>.venv\Scripts\python</code>. Source code repository: https://github.com/jasminejayasmita786-commits/smart-energy-project</p>
+
+</section>
+</body>
+</html>

@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 MODEL_DIR = ROOT / "models"
 OUT_DIR = ROOT / "outputs"
 FRONTEND_DIR = ROOT / "frontend"
-DATA_PATH = ROOT / "data" / "smart_home_energy_consumption_large.csv"
+DATA_PATH = ROOT / "3_Project_Dataset" / "smart_home_energy_consumption_large.csv"
 PRICE_PER_KWH = 8.0
 RANDOM_STATE = 42
 

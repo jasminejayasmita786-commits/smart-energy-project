@@ -17,7 +17,7 @@ from src.features import APPLIANCES, SEASONS, TARGET, season_from_month
 ROOT = Path(__file__).resolve().parent
 MODEL_DIR = ROOT / "models"
 OUT_DIR = ROOT / "outputs"
-DATA_PATH = ROOT / "data" / "smart_home_energy_consumption_large.csv"
+DATA_PATH = ROOT / "3_Project_Dataset" / "smart_home_energy_consumption_large.csv"
 PRICE_PER_KWH = 8.0  # ₹ per kWh
 
 st.set_page_config(page_title="Smart Home Energy Predictor", page_icon="⚡", layout="wide")
@@ -50,7 +50,7 @@ def show_plot(filename, caption=None):
     if path.exists():
         st.image(str(path), caption=caption, width="stretch")
     else:
-        st.info(f"`outputs/{filename}` not found — run `notebooks/energy_model.ipynb` to generate it.")
+        st.info(f"`outputs/{filename}` not found — run `4_Project_Source_Code/energy_model.ipynb` to generate it.")
 
 
 def pretty(col):
