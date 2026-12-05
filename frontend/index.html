@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Energy Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235a1626'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23e9d3bd'/%3E%3C/svg%3E">
+</head>
+<body>
+  <!-- Liquid-glass refraction filter (used by backdrop-filter where supported) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    <span class="grain"></span>
+  </div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M13.5 2 5 14h5.5L9 22l9.5-13H13z"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">Home Energy Atelier</div>
+        <div class="brand-sub">Appliance consumption, predicted</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <button role="tab" data-view="predict" aria-selected="true">Predict</button>
+      <button role="tab" data-view="compare" aria-selected="false">Compare</button>
+      <button role="tab" data-view="insights" aria-selected="false">Insights</button>
+      <button role="tab" data-view="planner" aria-selected="false">Planner <span class="badge" id="plannerCount" hidden>0</span></button>
+    </nav>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+  </header>
+
+  <main>
+    <!-- ============ PREDICT ============ -->
+    <section class="view" id="view-predict" data-active>
+      <div class="predict-grid">
+        <div class="glass card inputs">
+          <div class="card-head">
+            <h2>Reading details</h2>
+            <button class="ghost small" id="resetInputs" type="button">Reset</button>
+          </div>
+
+          <div class="field">
+            <label>Appliance</label>
+            <div class="appliance-grid" id="applianceGrid" role="radiogroup" aria-label="Appliance"></div>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" class="glass-input" value="2023-07-15">
+              <div class="hint" id="dayHint"></div>
+            </div>
+            <div class="field">
+              <label>Season <span class="pill-tag" id="seasonTag">auto</span></label>
+              <div class="segmented" id="seasonSeg" role="radiogroup" aria-label="Season"></div>
+              <button class="link small" id="seasonAuto" type="button" hidden>Use date's season</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row"><label for="time">Time of day</label><output id="timeOut">18:00</output></div>
+            <input type="range" id="time" min="0" max="1425" step="15" value="1080" class="slider">
+            <div class="ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:45</span></div>
+          </div>
+
+          <div class="field">
+            <div class="label-row"><label for="temp">Outdoor temperature</label><output id="tempOut">25.0 °C</output></div>
+            <input type="range" id="temp" min="-10" max="40" step="0.5" value="25" class="slider temp">
+            <div class="ticks"><span>−10 °C</span><span>15 °C</span><span>40 °C</span></div>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <label>Household size</label>
+              <div class="stepper glass-input">
+                <button type="button" id="hhMinus" aria-label="Fewer people">−</button>
+                <span><b id="hhOut">3</b> <small>people</small></span>
+                <button type="button" id="hhPlus" aria-label="More people">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="model">Model</label>
+              <select id="model" class="glass-input"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-col">
+          <div class="glass card result" id="resultCard">
+            <div class="result-top">
+              <div>
+                <div class="eyebrow" id="resultEyebrow">Predicted consumption</div>
+                <div class="hero-num"><span id="kwh">–</span><small>kWh</small></div>
+                <div class="band" id="band"></div>
+              </div>
+              <div class="cost">
+                <div class="eyebrow">Estimated cost</div>
+                <div class="cost-num" id="cost">–</div>
+                <div class="hint" id="rateHint">at ₹8 / kWh</div>
+              </div>
+            </div>
+
+            <div class="range-wrap">
+              <div class="label-row"><span class="eyebrow" id="rangeLabel">Where this sits for the appliance</span><span class="hint" id="rangeHint"></span></div>
+              <div class="range-track" id="rangeTrack">
+                <span class="range-iqr" id="rangeIqr"></span>
+                <span class="range-median" id="rangeMedian"></span>
+                <span class="range-marker" id="rangeMarker"></span>
+              </div>
+              <div class="ticks" id="rangeTicks"></div>
+            </div>
+
+            <div class="models-list" id="modelsList"></div>
+
+            <div class="add-row">
+              <label class="sessions">
+                <span>Uses per day</span>
+                <input type="number" id="perDay" min="0.25" max="48" step="0.25" value="1" class="glass-input">
+              </label>
+              <button class="primary" id="addPlanner" type="button">Add to planner</button>
+            </div>
+          </div>
+
+          <div class="glass card whatif">
+            <div class="card-head">
+              <h2>What if…</h2>
+              <div class="segmented compact" id="sweepSeg" role="radiogroup" aria-label="Vary">
+                <button data-v="temperature" aria-checked="true">Temperature</button>
+                <button data-v="hour" aria-checked="false">Hour</button>
+                <button data-v="household" aria-checked="false">Household</button>
+                <button data-v="month" aria-checked="false">Month</button>
+              </div>
+            </div>
+            <p class="hint" id="sweepHint">How the prediction changes as one input moves, everything else held fixed.</p>
+            <div class="chart" id="sweepChart"></div>
+            <div class="legend" id="sweepLegend"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="view" id="view-compare">
+      <div class="glass card">
+        <div class="card-head">
+          <h2>Test-set performance</h2>
+          <span class="hint" id="testRowsHint"></span>
+        </div>
+        <div class="table-wrap"><table class="metrics" id="metricsTable"></table></div>
+        <p class="note" id="metricsNote"></p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Metric by model</h2>
+            <div class="segmented compact" id="metricSeg" role="radiogroup" aria-label="Metric">
+              <button data-m="R2" aria-checked="true">R²</button>
+              <button data-m="RMSE" aria-checked="false">RMSE</button>
+              <button data-m="MAE" aria-checked="false">MAE</button>
+              <button data-m="MSE" aria-checked="false">MSE</button>
+            </div>
+          </div>
+          <div class="chart" id="metricChart"></div>
+          <p class="hint" id="metricHint"></p>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Train vs test R²</h2>
+            <span class="hint">○ train &nbsp;● test</span>
+          </div>
+          <div class="chart" id="overfitChart"></div>
+          <p class="hint">Overfitting check: a large gap between train and test R² would mean the model memorised noise. All gaps are tiny.</p>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Actual vs predicted</h2>
+            <select id="scatterModel" class="glass-input compact"></select>
+          </div>
+          <div class="chart square" id="scatterChart"></div>
+          <p class="hint">900 sampled test readings. Predictions collapse into one band per appliance group: the model learns the appliance average, the rest is noise.</p>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head"><h2>Residual distribution</h2></div>
+          <div class="chart" id="residualChart"></div>
+          <div class="legend" id="residualLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSIGHTS ============ -->
+    <section class="view" id="view-insights">
+      <div class="insight-hero glass card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring">
+            <circle cx="60" cy="60" r="50" class="ring-bg"/>
+            <circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg"/>
+          </svg>
+          <div class="ring-label"><span id="shareNum">–</span><small>explained</small></div>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow">Key finding</div>
+          <h1>Appliance type drives <em id="shareText">~75%</em> of the variation in energy use.</h1>
+          <p>Predicting each appliance's average already reaches R² <b id="benchR2">–</b>; the best model reaches <b id="bestR2">–</b>. Temperature, season, household size and time add almost nothing. The remaining <b id="noiseText">–</b> is noise that no available feature explains.</p>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Feature importance</h2>
+            <div class="segmented compact" id="impSeg" role="radiogroup" aria-label="Model">
+              <button data-k="Random Forest" aria-checked="true">Random Forest</button>
+              <button data-k="Decision Tree" aria-checked="false">Decision Tree</button>
+              <button data-k="Linear" aria-checked="false">Linear coef.</button>
+            </div>
+          </div>
+          <div class="chart tall" id="impChart"></div>
+          <p class="hint" id="impHint">Air Conditioning and Fall are the baseline categories dropped by one-hot encoding, so they have no bar of their own.</p>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head"><h2>Consumption by appliance</h2><span class="hint">min · middle 50% · max</span></div>
+          <div class="chart tall" id="boxChart"></div>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head"><h2>Correlation with energy use</h2></div>
+          <div class="chart" id="corrChart"></div>
+          <p class="hint">Pearson correlation of each numeric feature with kWh. Everything sits at ≈ 0.</p>
+        </div>
+
+        <div class="glass card takeaways">
+          <div class="card-head"><h2>What it means</h2></div>
+          <ol>
+            <li><b>Heaters and air conditioners</b> use 2–5 kWh per reading; <b>fridges</b> only 0.1–0.5 kWh; everything else 0.2–2 kWh.</li>
+            <li><b>All four models tie.</b> Once appliance type is one-hot encoded, even linear regression can learn one average per appliance, so extra flexibility buys nothing.</li>
+            <li><b>Within an appliance, usage looks uniformly random</b>, which suggests the dataset is synthetic.</li>
+            <li><b>To do better you need richer data:</b> appliance power rating, usage duration, or real smart-meter readings.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANNER ============ -->
+    <section class="view" id="view-planner">
+      <div class="planner-grid">
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Usage planner</h2>
+            <div class="btn-row">
+              <button class="ghost small" id="exportCsv" type="button">Export CSV</button>
+              <button class="ghost small danger" id="clearPlanner" type="button">Clear all</button>
+            </div>
+          </div>
+          <p class="hint">Add predictions from the Predict tab, set how often each appliance runs, and see the daily and monthly bill. Saved in this browser.</p>
+          <div class="table-wrap"><table class="planner" id="plannerTable"></table></div>
+          <div class="empty" id="plannerEmpty">
+            <p>No appliances yet.</p>
+            <button class="primary" type="button" data-goto="predict">Make a prediction</button>
+          </div>
+        </div>
+        <div class="glass card totals">
+          <div class="eyebrow">Daily</div>
+          <div class="total-row"><span id="dayKwh">0.00</span><small>kWh</small></div>
+          <div class="total-cost" id="dayCost">₹0.00</div>
+          <hr>
+          <div class="eyebrow">Monthly (30 days)</div>
+          <div class="total-row"><span id="monthKwh">0.0</span><small>kWh</small></div>
+          <div class="total-cost" id="monthCost">₹0</div>
+          <hr>
+          <div class="eyebrow">Share of daily kWh</div>
+          <div class="share-bars" id="shareBars"></div>
+          <label class="rate">
+            <span>Tariff (₹ / kWh)</span>
+            <input type="number" id="tariff" min="0" step="0.5" value="8" class="glass-input">
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="tooltip glass" id="tooltip" role="status" hidden></div>
+  <div class="toast glass" id="toast" role="status" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

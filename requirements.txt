@@ -5,8 +5,10 @@ scikit-learn==1.9.1
 joblib==1.6.0
 matplotlib==3.11.2
 
-# Web app
+# Web apps
 streamlit==1.67.0
+fastapi==0.165.1
+uvicorn==0.54.0
 
 # Notebook
 jupyter==1.1.1
