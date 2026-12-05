@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Home Energy Atelier logo</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a2e42"/>
+      <stop offset="0.55" stop-color="#5a1626"/>
+      <stop offset="1" stop-color="#2a0812"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5f5" stop-opacity="0.75"/>
+      <stop offset="0.35" stop-color="#fff5f5" stop-opacity="0.05"/>
+      <stop offset="0.7" stop-color="#fff5f5" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ecc8d2" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.28" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#ffe9ec" stop-opacity="0.38"/>
+      <stop offset="0.5" stop-color="#ffe9ec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e7d6"/>
+      <stop offset="1" stop-color="#d4ad84"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="64" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="64" fill="url(#sheen)"/>
+  <rect x="9" y="9" width="238" height="238" rx="63" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+  <!-- house outline -->
+  <path d="M62 120 L128 66 L194 120 V188 a10 10 0 0 1 -10 10 H72 a10 10 0 0 1 -10 -10 Z" fill="none" stroke="#ecd8c3" stroke-opacity="0.55" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- bolt -->
+  <path d="M138 92 L102 146 H126 L116 184 L156 126 H132 Z" fill="url(#bolt)" stroke="#2a0812" stroke-opacity="0.25" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -309,6 +309,12 @@
   let shownKwh = 0, rafId;
   function animateNumber(target) {
     cancelAnimationFrame(rafId);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      shownKwh = target;
+      $("#kwh").textContent = fmt(target, 2);
+      $("#cost").textContent = rupee(target * state.tariff);
+      return;
+    }
     const start = shownKwh, t0 = performance.now(), dur = 520;
     const step = (t) => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3;
